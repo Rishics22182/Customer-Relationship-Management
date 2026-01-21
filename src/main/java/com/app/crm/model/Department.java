@@ -8,22 +8,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-@Getter
-@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table
+@Table(name="department")
 public class Department {
-    @Id@GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long did;
 
     private String name;
     private String description;
 
-    @OneToMany
-    @JoinColumn
-    List<Employee> employees = new ArrayList<>();
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL)
+    private List<Employee> employees = new ArrayList<>();
 
     private LocalDateTime createdAt;
     private Long createdBy;

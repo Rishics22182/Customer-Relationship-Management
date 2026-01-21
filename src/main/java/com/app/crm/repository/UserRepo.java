@@ -1,10 +1,10 @@
 package com.app.crm.repository;
-
-import com.app.crm.model.AppUser;
+import com.app.crm.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
-
+import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
-public interface UserRepo extends JpaRepository<AppUser,Long> {
-    Optional<AppUser> findByUsername(String username);
+@Repository
+public interface UserRepo extends JpaRepository<User,Long> {
+    Optional<User> findByUsername(String username);
 }

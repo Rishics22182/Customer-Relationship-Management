@@ -1,6 +1,8 @@
 package com.app.crm.controller;
 
-import com.app.crm.model.AppUser;
+import com.app.crm.dto.UserRequestDTO;
+import com.app.crm.dto.UserResponseDTO;
+import com.app.crm.model.User;
 import com.app.crm.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,31 +12,20 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping
 public class UserController {
 
     @Autowired
     private UserService userService;
 
-    @PostMapping("/public/adduser")
-    public ResponseEntity<String>  addUser(@RequestBody AppUser appUser){
-        userService.addUser(appUser);
-        return ResponseEntity.status(HttpStatus.CREATED).body("User save successfully.");
+    @PostMapping("/public/register")
+    public ResponseEntity<UserResponseDTO> createUser(@RequestBody UserRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(userService.addUser(dto));
     }
 
-//    @GetMapping("/public")
-//    public String publicApi(String st){
-//        return "This is public.";
-//    }
-//
-//    @GetMapping("/user")
-//    public String userApi(String st){
-//        return "This is user.";
-//    }
-
-    @GetMapping("/alluser")
-    public List<AppUser> getAllUsers() {
-        return userService.getAllUsers();
+    @GetMapping("/admin/users")
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 
 }

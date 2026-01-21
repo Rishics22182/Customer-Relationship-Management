@@ -1,27 +1,24 @@
 package com.app.crm.model;
-
 import com.app.crm.enums.ProjectStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
-@Entity
-@Table(name = "projects")
+@AllArgsConstructor@Entity
+@Table(name="project")
 public class Project {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+    private Long pid;
     private String name;
     private String description;
-
     private LocalDate startDate;
     private LocalDate endDate;
 
@@ -29,7 +26,11 @@ public class Project {
     private ProjectStatus status;
 
     @ManyToOne
-    @JoinColumn(name = "manager_id")
+    @JoinColumn(name="manager_id")
     private Employee manager;
 
+    @JsonIgnore
+    @ManyToMany(mappedBy = "projects")
+    private Set<Employee> teamMember = new HashSet<>();
 }
+

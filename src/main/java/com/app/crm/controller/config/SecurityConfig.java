@@ -25,16 +25,22 @@ public class SecurityConfig {
 //    }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity security){
-        security.csrf(csrf ->csrf.disable())
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/public/**","/public","/login")
-                        .permitAll().requestMatchers("/admin/*")
-                        .authenticated().anyRequest()
-                        .authenticated()).formLogin(Customizer.withDefaults())
-                        .logout(Customizer.withDefaults())
-                        .httpBasic(Customizer.withDefaults());
+    public SecurityFilterChain securityFilterChain(HttpSecurity security) {
+
+        security.csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/public/**", "/public", "/login").permitAll()
+                        .requestMatchers("/admin/**").authenticated()
+                        .requestMatchers("/hr/**").authenticated()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(Customizer.withDefaults())
+                .logout(Customizer.withDefaults())
+                .httpBasic(Customizer.withDefaults());
+
         return security.build();
     }
+
 
     @Bean
     public PasswordEncoder passwordEncoder(){

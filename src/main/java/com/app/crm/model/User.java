@@ -16,7 +16,7 @@ import java.util.Collection;
 @Setter
 @Entity
 @Table
-public class AppUser implements UserDetails {
+public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,8 +28,8 @@ public class AppUser implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-    @Column(nullable = false)
-    private String role;
+//    @Column(nullable = false)
+//    private String role;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

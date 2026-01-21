@@ -1,5 +1,7 @@
 package com.app.crm.service;
-import com.app.crm.model.AppUser;
+import com.app.crm.dto.UserRequestDTO;
+import com.app.crm.dto.UserResponseDTO;
+import com.app.crm.model.User;
 import com.app.crm.repository.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -8,6 +10,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -25,13 +28,31 @@ public class UserService implements UserDetailsService {
     }
 
 
-    public String addUser(AppUser appUser){
-        appUser.setPassword(passwordEncoder.encode(appUser.getPassword()));
-        userRepo.save(appUser);
-        return "User Added Successfully.";
+    public UserResponseDTO addUser(UserRequestDTO dto) {
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        userRepo.save(user);
+        return mapToResponseDTO(user);
     }
 
-    public List<AppUser> getAllUsers() {
-        return userRepo.findAll();
+    public List<UserResponseDTO> getAllUsers() {
+        List<User> users = userRepo.findAll();
+
+        List<UserResponseDTO> dtoList = new ArrayList<>();
+        for (User user : users) {
+            UserResponseDTO dto = mapToResponseDTO(user);
+            dtoList.add(dto);
+        }
+        return dtoList;
+    }
+
+    private UserResponseDTO mapToResponseDTO (User user){
+        if(user == null) return null;
+
+        UserResponseDTO dto = new UserResponseDTO();
+        dto.setId(user.getId());
+        dto.setUsername(user.getUsername());
+        return dto;
     }
 }
