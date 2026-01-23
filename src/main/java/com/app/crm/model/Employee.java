@@ -1,5 +1,6 @@
 package com.app.crm.model;
 import com.app.crm.enums.EmployeeStatus;
+import com.app.crm.enums.Role;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
@@ -57,4 +58,5 @@ public class Employee {
             inverseJoinColumns = @JoinColumn(name = "project_id")
     )
     private Set<Project> projects = new HashSet<>();
+
 }

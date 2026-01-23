@@ -1,13 +1,16 @@
 package com.app.crm.model;
 
+import com.app.crm.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -28,12 +31,13 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-//    @Column(nullable = false)
-//    private String role;
+    @Enumerated (EnumType.STRING)
+    private Role role;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return new ArrayList<>();
+        System.out.println("Role-> "+role.name());
+        return List.of(new SimpleGrantedAuthority("ROLE_"+role.name()));
     }
 
     @Override

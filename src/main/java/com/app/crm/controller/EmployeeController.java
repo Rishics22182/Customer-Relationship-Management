@@ -5,12 +5,13 @@ import com.app.crm.service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/admin/employees")
+@RequestMapping("/employees")
 public class EmployeeController {
 
     @Autowired
@@ -27,6 +28,7 @@ public class EmployeeController {
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees(){
         return ResponseEntity.ok(employeeService.allEmployees());
     }
+
 
     @PostMapping("/assign/{projectId}/{employeeId}")
     public ResponseEntity<String> assignProject(

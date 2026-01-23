@@ -1,6 +1,7 @@
 package com.app.crm.service;
 import com.app.crm.dto.EmployeeCreateDTO;
 import com.app.crm.dto.EmployeeResponseDTO;
+import com.app.crm.enums.Role;
 import com.app.crm.model.Department;
 import com.app.crm.model.Employee;
 import com.app.crm.model.Project;
@@ -42,6 +43,7 @@ public class EmployeeService {
         User u = new User();
         u.setUsername(dto.getUsername());
         u.setPassword(passwordEncoder.encode(dto.getPassword()));
+        u.setRole(Role.EMPLOYEE);
         userRepo.save(u);
 
         Employee e = new Employee();
